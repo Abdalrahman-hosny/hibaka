@@ -79,9 +79,9 @@ const PRODUCTS: Seed[] = [
     sizes: ["S", "M", "L", "XL"], stock: 8, featured: true, sort: 7,
   },
   {
-    slug: "modern-abaya", name_ar: "عباية معاصرة", name_en: "Modern Abaya",
+    slug: "modern-bisht", name_ar: "بشت معاصر", name_en: "Modern Bisht",
     category_slug: "caftan", price: 195000,
-    description: "عباية بقَصّة مستقيمة وأكتاف مظبوطة، من غير أي زخرفة — كل التركيز على القماش والحركة. جيوب داخلية.",
+    description: "بشت بقَصّة مستقيمة وأكتاف مظبوطة، من غير أي زخرفة — كل التركيز على القماش والحركة. بيتلبس فوق الجلابية أو على قميص عادي.",
     fabric: "كريب مطفي ثقيل", care: "غسيل جاف مفضّل",
     images: ["/img/p-abaya.jpg", "/img/p-black-kaftan.jpg"],
     colors: [{ name: "رمادي", hex: "#8A8B86" }, { name: "أسود", hex: "#15171B" }],

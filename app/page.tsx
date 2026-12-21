@@ -59,7 +59,7 @@ export default async function HomePage() {
 
           <div className="hero__media">
             <div className="hero__frame">
-              <img src="/img/e-karnak.jpg" alt="جلابية من حِباكة في معبد الكرنك" />
+              <img src="/img/e-karnak-black.jpg" alt="جلابية من حِباكة في معبد الكرنك" />
             </div>
             <div className="hero__tag">
               <b>№ 01</b>
