@@ -20,14 +20,14 @@ export default function Header() {
     <>
       <div className="announce">
         <div className="announce__track" aria-hidden="true">
-          <span>توصيل لكل محافظات مصر</span>
-          <span>استبدال خلال ١٤ يوم</span>
-          <span>شحن مجاني فوق ٢٠٠٠ ج.م</span>
-          <span>قطن وكتّان مصري</span>
-          <span>توصيل لكل محافظات مصر</span>
-          <span>استبدال خلال ١٤ يوم</span>
-          <span>شحن مجاني فوق ٢٠٠٠ ج.م</span>
-          <span>قطن وكتّان مصري</span>
+          <span>New drop — SS26</span>
+          <span>Free shipping over 2000 EGP</span>
+          <span>شحن لكل محافظات مصر</span>
+          <span>14-day returns</span>
+          <span>New drop — SS26</span>
+          <span>Free shipping over 2000 EGP</span>
+          <span>شحن لكل محافظات مصر</span>
+          <span>14-day returns</span>
         </div>
       </div>
 
@@ -42,10 +42,10 @@ export default function Header() {
           </Link>
 
           <nav className="nav" aria-label="التنقل">
-            <Link href="/shop">المتجر</Link>
-            <Link href="/shop?category=galabiya">جلابيات</Link>
-            <Link href="/shop?category=caftan">كافتانات</Link>
-            <Link href="/shop?category=shirts">قمصان</Link>
+            <Link href="/shop">Shop</Link>
+            <Link href="/shop?category=hoodies">هوديز</Link>
+            <Link href="/shop?category=tees">تيشيرتات</Link>
+            <Link href="/shop?category=pants">بناطيل</Link>
             <Link href="/story">الحكاية</Link>
           </nav>
 

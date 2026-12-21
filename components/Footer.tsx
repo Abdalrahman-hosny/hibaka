@@ -15,7 +15,7 @@ export default function Footer() {
               </span>
             </div>
             <p style={{ fontSize: 13.5, maxWidth: "32ch" }}>
-              ملابس مصرية بقَصّات عصرية، من قطن وكتّان بيتزرع في مصر وبيتنسج ويتخاط في ورش صغيرة.
+              براند ملابس مصري — قطع أساسية بقَصّات واسعة وقماش تقيل، بتتصمم في مصر وتتخيط في ورش صغيرة.
             </p>
           </div>
 
@@ -23,10 +23,10 @@ export default function Footer() {
             <h4>المتجر</h4>
             <ul>
               <li><Link href="/shop">كل القطع</Link></li>
-              <li><Link href="/shop?category=galabiya">جلابيات</Link></li>
-              <li><Link href="/shop?category=caftan">كافتانات</Link></li>
-              <li><Link href="/shop?category=shirts">قمصان</Link></li>
-              <li><Link href="/shop?category=essentials">أساسيات</Link></li>
+              <li><Link href="/shop?category=hoodies">هوديز</Link></li>
+              <li><Link href="/shop?category=tees">تيشيرتات</Link></li>
+              <li><Link href="/shop?category=pants">بناطيل</Link></li>
+              <li><Link href="/shop?category=jackets">جاكيتات</Link></li>
             </ul>
           </div>
 
@@ -34,7 +34,7 @@ export default function Footer() {
             <h4>البراند</h4>
             <ul>
               <li><Link href="/story">الحكاية</Link></li>
-              <li><Link href="/story#fabric">الأقمشة والعناية</Link></li>
+              <li><Link href="/story#fabric">القماش</Link></li>
               <li><Link href="/story#size">دليل المقاسات</Link></li>
               <li><Link href="/story#shipping">الشحن والاستبدال</Link></li>
             </ul>
@@ -53,8 +53,8 @@ export default function Footer() {
         <div className="wordmark" aria-hidden="true">حِباكة</div>
 
         <div className="footer__base">
-          <span>© ٢٠٢٦ حِباكة — HIBĀKA. كل الحقوق محفوظة.</span>
-          <span>مخيط في مصر · القاهرة والمحلة وأخميم</span>
+          <span>© 2026 HIBĀKA — حِباكة. All rights reserved.</span>
+          <span>Designed in Egypt · Cairo</span>
         </div>
       </div>
     </footer>

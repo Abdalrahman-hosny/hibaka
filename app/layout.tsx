@@ -6,21 +6,21 @@ import SmoothScroll from "@/components/SmoothScroll";
 import CartProvider from "@/components/CartProvider";
 
 export const metadata: Metadata = {
-  title: "حِباكة | HIBĀKA — نَسِيج مصري بقَصّة عصرية",
+  title: "حِباكة | HIBĀKA — ملابس كل يوم",
   description:
-    "حِباكة: ملابس من قطن وكتّان مصري، جلابيات وكافتانات وقمصان بقَصّات عصرية. تصاميم صغيرة الإنتاج، صباغة طبيعية، وشغل يد من ورش مصرية.",
-  keywords: ["حِباكة", "HIBĀKA", "ملابس مصرية", "جلابية", "كافتان", "قطن مصري", "كتان", "مصمم مصري"],
+    "حِباكة: براند ملابس مصري. هوديز وتيشيرتات وبناطيل وجاكيتات بقَصّات واسعة وقماش تقيل، مصمّمة في مصر.",
+  keywords: ["حِباكة", "HIBĀKA", "ملابس مصرية", "هودي", "تيشيرت", "بنطلون واسع", "ستريت وير", "براند مصري"],
   openGraph: {
     title: "حِباكة | HIBĀKA",
-    description: "نَسِيج مصري بقَصّة عصرية — جلابيات وكافتانات وقمصان من قطن وكتّان مصري.",
-    images: ["/img/p-embroidered.jpg"],
+    description: "ملابس كل يوم — هوديز وتيشيرتات وبناطيل بقَصّات واسعة وقماش تقيل.",
+    images: ["/img/hero.jpg"],
     type: "website",
     locale: "ar_EG",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4EEE3",
+  themeColor: "#f1f0ea",
   width: "device-width",
   initialScale: 1,
 };
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap"
           rel="stylesheet"
         />
       </head>
