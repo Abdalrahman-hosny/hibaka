@@ -53,6 +53,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <BuyBox product={product} />
 
+          <Link href={`/try-on?product=${product.slug}`} className="btn btn--ghost btn--block">
+            شوفها على صورتك
+          </Link>
+
           <div className="spec">
             <div>
               <b>القماش:</b> {product.fabric}
