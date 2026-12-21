@@ -23,7 +23,13 @@ async function remote() {
 async function localDb() {
   if (!local) {
     const mod = await import("@electric-sql/pglite");
-    const dir = process.env.PGLITE_DIR || "./data/pg";
+    const { mkdirSync } = await import("node:fs");
+    const dir = process.env.PGLITE_DIR || (process.env.VERCEL ? "/tmp/hibaka-pg" : "./data/pg");
+    try {
+      mkdirSync(dir, { recursive: true });
+    } catch {
+      /* already exists */
+    }
     const PGlite = (mod as unknown as { PGlite: new (p: string) => unknown }).PGlite;
     local = new PGlite(dir);
   }
