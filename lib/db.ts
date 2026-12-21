@@ -158,6 +158,19 @@ async function localDb() {
 
 export async function query<T = Row>(sql: string, params: unknown[] = []): Promise<T[]> {
   await ensureSchema();
+  return runQuery<T>(sql, params);
+}
+
+/**
+ * Runs SQL without bootstrapping the schema first. The seed runs *inside* ensureSchema, so it has
+ * to use this: calling query() from there would await the very promise it is running under and
+ * hang the first request forever.
+ */
+export async function rawQuery<T = Row>(sql: string, params: unknown[] = []): Promise<T[]> {
+  return runQuery<T>(sql, params);
+}
+
+async function runQuery<T = Row>(sql: string, params: unknown[] = []): Promise<T[]> {
   if (usingRemoteDb) {
     const p = await remote();
     const res = await withTimeout(

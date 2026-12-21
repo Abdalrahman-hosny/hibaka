@@ -1,4 +1,4 @@
-import { query } from "./db";
+import { rawQuery as query } from "./db";
 
 type Seed = {
   slug: string; name_ar: string; name_en: string; category_slug: string;
