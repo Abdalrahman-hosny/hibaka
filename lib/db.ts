@@ -1,18 +1,28 @@
-import { Pool } from "pg";
+import { Pool, neonConfig, type WebSocketConstructor } from "@neondatabase/serverless";
+import NodeWebSocket from "ws";
+
+// The driver talks to Neon over WebSocket. Node 22 has a global WebSocket; older runtimes do not,
+// so hand it one explicitly rather than discovering the gap in production.
+const WebSocketImpl = (globalThis as { WebSocket?: WebSocketConstructor }).WebSocket ??
+  (NodeWebSocket as unknown as WebSocketConstructor);
+neonConfig.webSocketConstructor = WebSocketImpl;
 
 type Row = Record<string, unknown>;
 
 /**
- * Neon hands out two hosts for the same database: the direct one (IPv6 only, unreachable from
- * Vercel functions) and the pooled one with `-pooler` in the host label. We try every configured
- * connection string, then the same host with `-pooler` added, and fail fast on each attempt so a
- * bad endpoint surfaces as an error in seconds instead of a request that hangs for the full
- * function timeout.
+ * Neon hands out two hosts for the same database: the direct one (IPv6 only, which a Vercel
+ * function cannot route to) and the pooled one with `-pooler` in the host label. We try every
+ * configured connection string, then the same host with `-pooler` added, and probe each one with a
+ * timeout so an unreachable endpoint fails in seconds instead of hanging for the function limit.
+ *
+ * The driver is Neon's serverless Pool, which speaks to Postgres over HTTP/WebSocket instead of a
+ * raw socket, so the IPv6-only endpoint is reachable at all.
  */
 function withPooler(connectionString: string): string | null {
   try {
     const url = new URL(connectionString);
     if (url.hostname.includes("-pooler")) return null;
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(url.hostname)) return null;
     const parts = url.hostname.split(".");
     if (parts.length < 2) return null;
     parts[0] = `${parts[0]}-pooler`;
@@ -41,6 +51,7 @@ const urls = connectionCandidates();
 export const usingRemoteDb = urls.length > 0;
 
 const CONNECT_TIMEOUT_MS = Number(process.env.PG_CONNECT_TIMEOUT_MS || 8000);
+const QUERY_TIMEOUT_MS = Number(process.env.PG_QUERY_TIMEOUT_MS || 15000);
 const FAILURE_COOLDOWN_MS = 30_000;
 
 let pool: Pool | null = null;
@@ -58,27 +69,38 @@ function hostOf(connectionString: string): string {
   }
 }
 
+function withTimeout<T>(work: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([work, limit]).finally(() => clearTimeout(timer));
+}
+
 async function connectRemote(): Promise<Pool> {
   const failures: string[] = [];
   for (const connectionString of urls) {
+    const host = hostOf(connectionString);
     const candidate = new Pool({
       connectionString,
-      ssl: process.env.PGSSL === "disable" ? undefined : { rejectUnauthorized: false },
       max: 4,
       idleTimeoutMillis: 20_000,
-      connectionTimeoutMillis: CONNECT_TIMEOUT_MS,
     });
     try {
-      await candidate.query("select 1");
+      await withTimeout(
+        candidate.query("select 1"),
+        CONNECT_TIMEOUT_MS,
+        `no response within ${CONNECT_TIMEOUT_MS}ms`,
+      );
       return candidate;
     } catch (err) {
-      failures.push(`${hostOf(connectionString)}: ${(err as Error).message}`);
+      failures.push(`${host}: ${(err as Error).message}`);
       await candidate.end().catch(() => {});
     }
   }
   throw new Error(
     `No database connection could be established. Tried ${urls.length} endpoint(s): ${failures.join(" | ")}. ` +
-      "Set POSTGRES_URL or DATABASE_URL to a reachable Postgres endpoint; for Neon use the -pooler host.",
+      "Set POSTGRES_URL or DATABASE_URL to a reachable Neon endpoint; the -pooler host is tried automatically.",
   );
 }
 
@@ -112,7 +134,7 @@ function localAllowed(): boolean {
 
 function noDatabaseError(): Error {
   return new Error(
-    "No database is configured. Set POSTGRES_URL or DATABASE_URL to a reachable Postgres endpoint. " +
+    "No database is configured. Set POSTGRES_URL or DATABASE_URL to a reachable Neon endpoint. " +
       "The in-memory pglite database is only used in local development, never in production, " +
       "because orders written to it would disappear.",
   );
@@ -138,7 +160,11 @@ export async function query<T = Row>(sql: string, params: unknown[] = []): Promi
   await ensureSchema();
   if (usingRemoteDb) {
     const p = await remote();
-    const res = await p.query(sql, params as unknown[]);
+    const res = await withTimeout(
+      p.query(sql, params as unknown[]),
+      QUERY_TIMEOUT_MS,
+      `the database did not answer within ${QUERY_TIMEOUT_MS}ms`,
+    );
     return res.rows as T[];
   }
   if (!localAllowed()) throw noDatabaseError();
@@ -165,7 +191,11 @@ async function ensureSchema() {
 async function rawRun(sql: string) {
   if (usingRemoteDb) {
     const p = await remote();
-    await p.query(sql);
+    await withTimeout(
+      p.query(sql),
+      QUERY_TIMEOUT_MS,
+      `the database did not answer within ${QUERY_TIMEOUT_MS}ms`,
+    );
     return;
   }
   if (!localAllowed()) throw noDatabaseError();
