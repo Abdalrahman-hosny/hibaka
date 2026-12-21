@@ -51,7 +51,7 @@ p { margin: 0; line-height: 1.75; color: #4b4b47; }
 /* ---------- announcement ---------- */
 .announce { background: var(--ink); color: var(--accent); overflow: hidden; height: 32px; display: flex; align-items: center; }
 .announce__track {
-  display: flex; gap: 34px; white-space: nowrap;
+  display: flex; flex: none; width: max-content; gap: 34px; white-space: nowrap;
   animation: slide 34s linear infinite;
   font-family: var(--font-latin); font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700;
 }
@@ -386,4 +386,34 @@ html[dir="rtl"] .drawer { transform: translateX(100%); }
   .products { gap: 10px; }
   .card__quick { position: static; transform: none; margin-top: 8px; height: 40px; }
   .cats { gap: 6px; }
+}
+
+/* ---------- admin orders: table on desktop, cards on a phone ---------- */
+.order-cards { display: none; }
+.orders-empty { color: var(--ink-soft); padding: 18px 0; }
+.mini-btn--danger { border-color: #d8c9c9; color: #8a2b2b; }
+.mini-btn--danger:hover { background: #8a2b2b; color: var(--paper); border-color: #8a2b2b; }
+
+@media (max-width: 720px) {
+  .admin-orders .table-wrap { display: none; }
+  .order-cards { display: grid; gap: 12px; }
+  .order-card {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    padding: 14px 14px 12px;
+  }
+  .order-card__head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+  }
+  .order-card__num { font-size: 12px; letter-spacing: 0.08em; }
+  .order-card__fields { display: grid; gap: 10px; margin: 0; }
+  .order-card__fields dt {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 3px;
+  }
+  .order-card__fields dd { margin: 0; font-size: 14px; line-height: 1.6; }
+  .order-card__phone { display: block; font-size: 12.5px; color: var(--ink-soft); text-decoration: none; direction: ltr; }
+  .order-card__split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .order-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .order-card__actions .mini-btn { flex: 1 1 auto; min-height: 40px; }
 }

@@ -104,6 +104,11 @@ export async function updateOrderStatus(id: number, status: string) {
   await query("update orders set status = $1 where id = $2", [status, id]);
 }
 
+export async function deleteOrder(id: number) {
+  await query("delete from order_items where order_id = $1", [id]);
+  await query("delete from orders where id = $1", [id]);
+}
+
 export async function adminStats() {
   const [counts] = await query<{ orders: string; revenue: string; today: string; products: string; low: string }>(
     `select
